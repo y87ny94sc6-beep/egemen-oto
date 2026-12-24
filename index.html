@@ -102,8 +102,8 @@ table{width:100%;border-collapse:collapse;margin-top:10px}th,td{text-align:left;
 </main>
 <script>
 const KEY='egemenoto_preview_v1';
-let db=JSON.parse(localStorage.getItem(KEY)||'{"orders":[],"const save=()=>{localStorage.setItem(KEY,JSON.stringify(db));render()};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db));render();return true}catch(err){alert('Kayıt yapılamadı');return false}}; esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let db=JSON.parse(localStorage.getItem(KEY)||'{"orders":[],"parts":[]}');
+const esc save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db));render();return true}catch(err){alert('Kayıt yapılamadı');return false}}; esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.view===id));}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.view));
 document.getElementById('orderForm').onsubmit=async e=>{e.preventDefault();let f=e.target, d=Object.fromEntries(new FormData(f).entries());let files=[...f.photos.files];let photos=await Promise.all(files.map(file=>new Promise(res=>{let r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(file)})));let registrationImage=f.registration.files[0]?await new Promise(res=>{let r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(f.registration.files[0])}):'';delete d.registration;delete d.photos;d.plate=(d.plate||'').toLocaleUpperCase('tr-TR');d.vehicle=[d.make,d.model].filter(Boolean).join(' ');db.orders.unshift({...d,photos,registrationImage,id:'EO-'+(Date.now().toString().slice(-7)),date:new Date().toLocaleString('tr-TR')});save();f.reset();show('orders');};
