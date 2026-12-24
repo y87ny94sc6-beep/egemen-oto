@@ -102,8 +102,7 @@ table{width:100%;border-collapse:collapse;margin-top:10px}th,td{text-align:left;
 </main>
 <script>
 const KEY='egemenoto_preview_v1';
-let db=JSON.parse(localStorage.getItem(KEY)||'{"orders":[],"parts":[]}');
-const save=()=>{localStorage.setItem(KEY,JSON.stringify(db));render()};
+let db=JSON.parse(localStorage.getItem(KEY)||'{"orders":[],"const save=()=>{localStorage.setItem(KEY,JSON.stringify(db));render()};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.view===id));}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.view));
