@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Egemen Oto | Servis Yönetimi</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#18263c;--line:#2a3a53;--text:#eef4ff;--muted:#9aabc3;--accent:#e3a52b;--green:#35b982}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px 22px;background:#101a2b;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:2}
+.brand{font-size:20px;font-weight:800;letter-spacing:.5px}.brand span{color:var(--accent)}.sub{font-size:12px;color:var(--muted)}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--line)}
+button,.tab{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 13px;border-radius:10px;cursor:pointer;font-weight:650}
+button.primary{background:var(--accent);color:#151515;border-color:var(--accent)}button:hover,.tab.active{border-color:var(--accent)}
+main{max-width:1180px;margin:auto;padding:22px}.view{display:none}.view.active{display:block}
+h1{font-size:25px;margin:4px 0 18px}h2{font-size:18px;margin:0 0 14px}.muted{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}
+.metric{font-size:28px;font-weight:800;margin-top:6px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}
+input,select,textarea{width:100%;background:#0d1728;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px;font:inherit}
+textarea{min-height:85px;resize:vertical}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+table{width:100%;border-collapse:collapse;margin-top:10px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--muted);font-weight:600}
+.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#23344b;color:#cfe0f7;font-size:12px}
+.photos{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.photos img{width:105px;height:80px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.plate{display:inline-flex;align-items:center;gap:7px;background:#f7f8fa;color:#101820;border:3px solid #202a35;border-radius:8px;padding:5px 12px;font-weight:900;letter-spacing:2px;font-size:18px;white-space:nowrap}
+.plate:before{content:"TR";background:#234b91;color:white;font-size:10px;letter-spacing:0;padding:7px 5px;margin-left:-9px;border-radius:3px}
+.vehicle-card{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.vehicle-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.vehicle-meta div{background:#0d1728;border:1px solid var(--line);padding:9px;border-radius:9px}
+.vehicle-meta small{display:block;color:var(--muted);font-size:11px}.vehicle-meta b{display:block;margin-top:3px}
+@media(max-width:760px){.vehicle-meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.notice{border:1px solid #7a5a20;background:#332817;color:#ffdfa0;padding:12px 14px;border-radius:12px;margin:12px 0;font-size:13px}
+.empty{padding:22px;text-align:center;color:var(--muted)}
+@media(max-width:760px){.cards{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}main{padding:14px}header{padding:14px}.hide-mobile{display:none}table{display:block;overflow:auto}}
+</style></head>
+<body>
+<header><div><div class="brand">EGEMEN <span>OTO</span></div><div class="sub">Servis ve yedek parça yönetimi</div></div><div class="sub">YÖNETİM PANELİ · ÖN İZLEME</div></header>
+<nav>
+<button class="tab active" data-view="home">Genel Bakış</button>
+<button class="tab" data-view="orders">İş Emirleri</button>
+<button class="tab" data-view="new">+ İş Emri Aç</button>
+<button class="tab" data-view="parts">Parça / Stok</button>
+<button class="tab" data-view="customers">Müşteriler & Araçlar</button>
+</nav>
+<main>
+<section id="home" class="view active">
+<h1>Kontrol Paneli</h1><div class="muted">Servis operasyonlarının özeti</div>
+<div class="cards">
+<div class="card"><div class="muted">Toplam iş emri</div><div class="metric" id="mTotal">0</div></div>
+<div class="card"><div class="muted">Açık işler</div><div class="metric" id="mOpen">0</div></div>
+<div class="card"><div class="muted">Kayıtlı parça</div><div class="metric" id="mParts">0</div></div>
+<div class="card"><div class="muted">Kayıtlı araç</div><div class="metric" id="mCars">0</div></div>
+</div>
+<div class="notice"><b>Kurulum notu:</b> Bu dosya çalışan bir arayüz ön izlemesidir. Veriler bu tarayıcıda saklanır; henüz ortak internet veritabanı, gerçek kullanıcı hesabı veya bulut fotoğraf depolaması bağlı değildir. Gerçek işletme kullanımı için sunucu kurulumu gerekir.</div>
+<div class="panel"><h2>Son İş Emirleri</h2><div id="recent" class="empty">Henüz iş emri açılmadı.</div></div>
+</section>
+<section id="new" class="view">
+<h1>Yeni İş Emri Aç</h1>
+<div class="panel"><form id="orderForm">
+<h2>Araç ve müşteri bilgileri</h2>
+<div class="grid">
+<div><label>Müşteri adı soyadı *</label><input name="customer" required placeholder="Müşteri adı"></div>
+<div><label>Telefon</label><input name="phone" placeholder="05xx xxx xx xx"></div>
+<div><label>Plaka *</label><input name="plate" required placeholder="35 ABC 123" style="font-weight:800;letter-spacing:1.5px;text-transform:uppercase"></div>
+<div><label>Marka</label><input name="make" placeholder="Mercedes-Benz"></div>
+<div><label>Model *</label><input name="model" required placeholder="Sprinter"></div>
+<div><label>Kasa tipi</label><input name="body" placeholder="Panelvan / Otobüs / Sedan"></div>
+<div><label>Model yılı</label><input name="year" type="number" min="1950" max="2099" placeholder="2020"></div>
+<div><label>Motor hacmi (cc)</label><input name="engine" placeholder="1950"></div>
+<div><label>Yakıt türü</label><select name="fuel"><option value="">Seçiniz</option><option>Benzin</option><option>Dizel</option><option>LPG</option><option>Hibrit</option><option>Elektrik</option></select></div>
+<div><label>Kilometre</label><input name="km" type="number" min="0" placeholder="Araç km"></div>
+<div><label>Şasi numarası</label><input name="vin" placeholder="Şasi numarası"></div><div><label>Motor numarası</label><input name="engineNo" placeholder="Motor numarası"></div><div><label>Renk</label><input name="color" placeholder="Araç rengi"></div>
+<div><label>Müşteri türü</label><select name="customerType"><option>Bireysel</option><option>Şirket</option><option>Filo</option></select></div>
+<div><label>İşlemi yapan çalışan</label><input name="worker" placeholder="Çalışan adı"></div>
+<div><label>İş durumu</label><select name="status"><option>Açık</option><option>İşlemde</option><option>Parça bekliyor</option><option>Tamamlandı</option><option>Teslim edildi</option></select></div>
+</div>
+<div class="panel" style="margin-top:14px;background:#0d1728"><div class="vehicle-card"><div class="plate" id="platePreview">35 ABC 123</div><div><b id="vehiclePreview">Marka / Model</b><div class="muted" id="vehicleSubPreview">Yıl · Kasa tipi · Yakıt</div></div></div><div class="vehicle-meta"><div><small>PLAKA</small><b id="metaPlate">—</b></div><div><small>KİLOMETRE</small><b id="metaKm">—</b></div><div><small>MOTOR</small><b id="metaEngine">—</b></div></div></div>
+<label>Müşterinin şikayeti / arıza</label><textarea name="complaint" placeholder="Müşterinin belirttiği sorun..."></textarea>
+<label>Yapılacak işlemler</label><textarea name="work" placeholder="Kontrol ve yapılacak işler..."></textarea>
+<label>Ruhsat fotoğrafı (otomatik oku)</label><input name="registration" id="registrationFile" type="file" accept="image/*"><div class="actions"><button type="button" id="readRegistration">Ruhsatı Oku</button><span class="muted" id="ocrStatus">Fotoğrafı seçip Ruhsatı Oku butonuna bas.</span></div>
+<label>Araç fotoğrafları</label><input name="photos" type="file" accept="image/*" multiple>
+<div class="grid">
+<div><label>İşçilik ücreti (₺)</label><input name="labor" type="number" min="0" step="0.01" value="0"></div>
+<div><label>Ek not</label><input name="note" placeholder="Teslim notu vb."></div>
+</div>
+<div class="actions"><button class="primary" type="submit">İş Emrini Kaydet</button><button type="reset">Temizle</button></div>
+</form></div>
+</section>
+<section id="orders" class="view"><h1>İş Emirleri</h1><div class="panel"><div class="grid"><div><label>Plaka veya müşteri ara</label><input id="searchOrder" placeholder="Ara..."></div><div><label>Durum filtresi</label><select id="statusFilter"><option value="">Tüm durumlar</option><option>Açık</option><option>İşlemde</option><option>Parça bekliyor</option><option>Tamamlandı</option><option>Teslim edildi</option></select></div></div><div id="orderTable"></div><div id="orderDetail" style="margin-top:14px"></div></div></section>
+<section id="parts" class="view"><h1>Parça Giriş / Stok</h1><div class="panel"><form id="partForm"><div class="grid">
+<div><label>Parça adı *</label><input name="name" required placeholder="Yağ filtresi"></div>
+<div><label>OEM / Parça kodu</label><input name="code" placeholder="OEM kodu"></div>
+<div><label>Marka</label><input name="brand" placeholder="Üretici marka"></div>
+<div><label>Uyumlu araç</label><input name="fit" placeholder="Marka / model / motor"></div>
+<div><label>Alış fiyatı (₺)</label><input name="buy" type="number" min="0" step=".01" value="0"></div>
+<div><label>Satış fiyatı (₺)</label><input name="sell" type="number" min="0" step=".01" value="0"></div>
+<div><label>Stok miktarı</label><input name="qty" type="number" min="0" value="1"></div>
+<div><label>Raf / Konum</label><input name="shelf" placeholder="A-01"></div>
+</div><div class="actions"><button class="primary">Parça Kaydet</button></div></form></div>
+<div class="panel" style="margin-top:14px"><h2>Stok Listesi</h2><div id="partTable"></div></div></section>
+<section id="customers" class="view"><h1>Müşteriler & Araçlar</h1><div class="panel"><label>Ara</label><input id="searchCustomer" placeholder="Müşteri, telefon veya plaka ara"><div id="customerTable"></div></div></section>
+</main>
+<script>
+const KEY='egemenoto_preview_v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"orders":[],"parts":[]}');
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(db));render()};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.view===id));}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.view));
+document.getElementById('orderForm').onsubmit=async e=>{e.preventDefault();let f=e.target, d=Object.fromEntries(new FormData(f).entries());let files=[...f.photos.files];let photos=await Promise.all(files.map(file=>new Promise(res=>{let r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(file)})));let registrationImage=f.registration.files[0]?await new Promise(res=>{let r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(f.registration.files[0])}):'';delete d.registration;delete d.photos;d.plate=(d.plate||'').toLocaleUpperCase('tr-TR');d.vehicle=[d.make,d.model].filter(Boolean).join(' ');db.orders.unshift({...d,photos,registrationImage,id:'EO-'+(Date.now().toString().slice(-7)),date:new Date().toLocaleString('tr-TR')});save();f.reset();show('orders');};
+document.getElementById('partForm').onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target).entries());d.qty=Number(d.qty||0);d.buy=Number(d.buy||0);d.sell=Number(d.sell||0);db.parts.unshift({...d,id:'P-'+Date.now()});save();e.target.reset();};
+function render(){
+document.getElementById('mTotal').textContent=db.orders.length;document.getElementById('mOpen').textContent=db.orders.filter(o=>!['Tamamlandı','Teslim edildi'].includes(o.status)).length;document.getElementById('mParts').textContent=db.parts.length;document.getElementById('mCars').textContent=new Set(db.orders.map(o=>o.plate.toUpperCase())).size;
+document.getElementById('recent').innerHTML=db.orders.length?tableOrders(db.orders.slice(0,5)): '<div class="empty">Henüz iş emri açılmadı.</div>';
+drawOrders();drawParts();drawCustomers();
+}
+function tableOrders(rows){return `<table><thead><tr><th>İş emri</th><th>Plaka</th><th>Araç</th><th>Yıl / KM</th><th>Müşteri</th><th>Durum</th><th>Detay</th></tr></thead><tbody>${rows.map(o=>`<tr><td>${esc(o.id)}</td><td><b>${esc(o.plate)}</b></td><td>${esc(o.vehicle||[o.make,o.model].filter(Boolean).join(' '))}</td><td>${esc(o.year||'—')} / ${esc(o.km||'—')}</td><td>${esc(o.customer)}</td><td><span class="tag">${esc(o.status)}</span></td><td><button type="button" onclick="openOrderDetail('${esc(o.id)}')">İş emrine gir</button></td></tr>`).join('')}</tbody></table>`}
+
+function fmtMoney(n){return Number(n||0).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function openOrderDetail(id){window.currentOrderId=id;drawOrderDetail()}
+function drawOrderDetail(){
+ const el=document.getElementById('orderDetail');
+ const o=db.orders.find(x=>x.id===window.currentOrderId);
+ if(!el||!o){if(el)el.innerHTML='';return}
+ o.items=o.items||[];
+ const partsTotal=o.items.reduce((a,x)=>a+Number(x.qty)*Number(x.price),0);
+ const labor=Number(o.labor||0),vat=Number(o.vat===undefined?20:o.vat),subtotal=partsTotal+labor,tax=subtotal*vat/100;
+ el.innerHTML=`<div class="panel"><h2>İş Emri ${esc(o.id)} · ${esc(o.plate)}</h2>
+ <div class="grid"><div><label>Arıza / şikayet</label><textarea id="detailComplaint">${esc(o.complaint||'')}</textarea></div>
+ <div><label>İşçilik (₺)</label><input id="detailLabor" type="number" min="0" step=".01" value="${labor}">
+ <label>KDV oranı</label><select id="detailVat"><option value="0">%0</option><option value="1">%1</option><option value="10">%10</option><option value="20">%20</option></select></div></div>
+ <h3>Stoktan parça ekle</h3><div class="grid"><div><label>Parça</label><select id="detailPart">
+ ${db.parts.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} · Stok: ${Number(p.qty)} · ${fmtMoney(p.sell)} ₺</option>`).join('')}
+ </select></div><div><label>Adet</label><input id="detailQty" type="number" min="1" step="1" value="1"></div></div>
+ <div class="actions"><button type="button" onclick="addOrderPart()">Parçayı ekle ve stoktan düş</button><button type="button" class="primary" onclick="saveOrderDetail()">İş emrini kaydet</button></div>
+ <table><thead><tr><th>Parça</th><th>Adet</th><th>Birim fiyat</th><th>Toplam</th></tr></thead><tbody>
+ ${o.items.map(x=>`<tr><td>${esc(x.name)}</td><td>${Number(x.qty)}</td><td>${fmtMoney(x.price)} ₺</td><td>${fmtMoney(x.qty*x.price)} ₺</td></tr>`).join('')}
+ </tbody></table><p>Parça toplamı: <b>${fmtMoney(partsTotal)} ₺</b></p><p>İşçilik: <b>${fmtMoney(labor)} ₺</b></p>
+ <p>KDV hariç: <b>${fmtMoney(subtotal)} ₺</b> · KDV (%${vat}): <b>${fmtMoney(tax)} ₺</b></p><h3>KDV dahil toplam: ${fmtMoney(subtotal+tax)} ₺</h3></div>`;
+ document.getElementById('detailVat').value=String(vat);
+}
+function addOrderPart(){
+ const o=db.orders.find(x=>x.id===window.currentOrderId),p=db.parts.find(x=>x.id===document.getElementById('detailPart').value),qty=Number(document.getElementById('detailQty').value);
+ if(!o||!p||!Number.isInteger(qty)||qty<1){alert('Geçerli parça ve adet seç.');return}
+ if(Number(p.qty)<qty){alert('Yeterli stok yok.');return}
+ p.qty=Number(p.qty)-qty;o.items=o.items||[];o.items.push({partId:p.id,name:p.name,qty:qty,price:Number(p.sell||0)});
+ save();drawOrderDetail();
+}
+function saveOrderDetail(){
+ const o=db.orders.find(x=>x.id===window.currentOrderId);if(!o)return;
+ o.complaint=document.getElementById('detailComplaint').value;o.labor=Number(document.getElementById('detailLabor').value||0);o.vat=Number(document.getElementById('detailVat').value);
+ save();drawOrderDetail();alert('İş emri kaydedildi.');
+}
+
+function drawOrders(){let q=(document.getElementById('searchOrder')?.value||'').toLocaleLowerCase('tr');let st=document.getElementById('statusFilter')?.value||'';let rows=db.orders.filter(o=>(!st||o.status===st)&&[o.plate,o.customer,o.vehicle,o.id].join(' ').toLocaleLowerCase('tr').includes(q));document.getElementById('orderTable').innerHTML=rows.length?tableOrders(rows):'<div class="empty">Eşleşen iş emri bulunamadı.</div>'}
+function drawParts(){document.getElementById('partTable').innerHTML=db.parts.length?`<table><thead><tr><th>Parça</th><th>Kod</th><th>Uyumlu araç</th><th>Alış</th><th>Satış</th><th>Stok</th></tr></thead><tbody>${db.parts.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.code)}</td><td>${esc(p.fit)}</td><td>${esc(p.buy)} ₺</td><td>${esc(p.sell)} ₺</td><td>${esc(p.qty)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Henüz parça kaydı yok.</div>'}
+function drawCustomers(){let q=(document.getElementById('searchCustomer')?.value||'').toLocaleLowerCase('tr');let rows=db.orders.filter(o=>[o.customer,o.phone,o.plate,o.vehicle].join(' ').toLocaleLowerCase('tr').includes(q));document.getElementById('customerTable').innerHTML=rows.length?tableOrders(rows):'<div class="empty">Kayıt bulunamadı.</div>'}
+const orderForm=document.getElementById('orderForm');
+function updateVehiclePreview(){const v=new FormData(orderForm);const plate=(v.get('plate')||'').toLocaleUpperCase('tr-TR');const make=v.get('make')||'';const model=v.get('model')||'';document.getElementById('platePreview').textContent=plate||'35 ABC 123';document.getElementById('metaPlate').textContent=plate||'—';document.getElementById('vehiclePreview').textContent=[make,model].filter(Boolean).join(' ')||'Marka / Model';document.getElementById('vehicleSubPreview').textContent=[v.get('year'),v.get('body'),v.get('fuel')].filter(Boolean).join(' · ')||'Yıl · Kasa tipi · Yakıt';document.getElementById('metaKm').textContent=v.get('km')?Number(v.get('km')).toLocaleString('tr-TR')+' km':'—';document.getElementById('metaEngine').textContent=v.get('engine')?v.get('engine')+' cc':'—';}
+orderForm.addEventListener('input',updateVehiclePreview);orderForm.addEventListener('change',updateVehiclePreview);
+
+document.getElementById('readRegistration').onclick=async function(){
+ const file=document.getElementById('registrationFile').files[0],status=document.getElementById('ocrStatus');
+ if(!file){status.textContent='Önce ruhsat fotoğrafı seç.';return}
+ status.textContent='Ruhsat okunuyor...';
+ try{
+  if(!window.Tesseract){await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';script.onload=resolve;script.onerror=reject;document.head.appendChild(script);});}
+  const txt=(await Tesseract.recognize(file,'tur+eng')).data.text;
+  const plate=txt.match(/\b\d{2}\s?[A-ZÇĞİÖŞÜ]{1,3}\s?\d{2,4}\b/i),vin=txt.match(/\b[A-HJ-NPR-Z0-9]{17}\b/i);
+  if(plate&&!orderForm.elements.plate.value)orderForm.elements.plate.value=plate[0].toLocaleUpperCase('tr-TR');
+  if(vin&&!orderForm.elements.vin.value)orderForm.elements.vin.value=vin[0].toUpperCase();
+  updateVehiclePreview();status.textContent='Okuma tamamlandı. Plaka ve şasiyi kontrol et; OCR hata yapabilir.';
+ }catch(err){status.textContent='Okuma başarısız. Daha net fotoğrafla tekrar dene.'}
+};
+
+document.getElementById('searchOrder').oninput=drawOrders;document.getElementById('statusFilter').onchange=drawOrders;document.getElementById('searchCustomer').oninput=drawCustomers;render();
+</script></body></html>
